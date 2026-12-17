@@ -1,4 +1,4 @@
-FROM golang:1.23.1-alpine AS builder
+FROM golang:1.26-alpine AS builder
 
 ENV GO111MODULE=on \
     CGO_ENABLED=0 \
@@ -31,7 +31,7 @@ RUN go build -o /engine/main ./cmd/main.go
 RUN rm -rf /engine-build
 
 # Build a small image
-FROM golang:1.23.1-alpine
+FROM golang:1.26-alpine
 
 RUN mkdir -p /engine
 
